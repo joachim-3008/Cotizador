@@ -1,0 +1,143 @@
+/* 1. Reset General */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace; /* Estética Terminal/Hacker */
+}
+
+body {
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 2. Contenedor Principal (Flexbox de 2 columnas) */
+#container {
+    display: flex;
+    flex-direction: row; 
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px; /* Espacio entre imagen e inputs */
+    max-width: 1200px;
+    width: 100%;
+    border: 1px solid #00ff41;
+    padding: 50px;
+}
+
+/* 3. Lado Izquierdo: Imagen */
+#container img {
+    flex: 1;
+    max-width: 480px;
+    width: 100%;
+    height: auto;
+    filter: none !important; /* Mantiene sus colores originales */
+    display: block;
+}
+
+/* 4. Lado Derecho: Panel de Control */
+.coin-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 420px; /* Ancho del bloque de inputs */
+}
+
+/* 5. Inputs, Selects y Labels */
+.coin-input-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+label {
+    color: #00ff41;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.coin-input {
+    background-color: transparent;
+    border: 1px solid #00ff41;
+    color: #00ff41;
+    padding: 14px;
+    font-size: 1rem;
+    outline: none;
+    width: 100%;
+}
+
+/* Estilo para las opciones del Select */
+select option {
+    background-color: #000;
+    color: #00ff41;
+}
+
+/* 6. Botón Cotizar */
+#formulario-btn {
+    background-color: #00ff41;
+    color: #000;
+    border: none;
+    padding: 18px;
+    width: 100%;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+#formulario-btn:hover {
+    background-color: #0dcc30;
+    box-shadow: 0 0 20px #00ff41;
+    transform: translateY(-2px);
+}
+
+/* 7. Cuadro de Resultados (Más Grande) */
+#coin-info {
+    border: 1px dashed #00ff41;
+    padding: 35px; /* Aumentado para que sea imponente */
+    margin-top: 25px;
+    background-color: rgba(0, 255, 65, 0.03);
+    width: 100%;
+}
+
+.info {
+    color: #00ff41;
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.15rem; /* Texto más grande */
+    margin-bottom: 15px;
+}
+
+.price {
+    color: #fff; /* Resalte en blanco para los valores */
+    font-weight: bold;
+}
+
+/* 8. RESPONSIVE (Móviles) */
+@media (max-width: 950px) {
+    /* ELIMINAR IMAGEN EN MÓVIL */
+    #container img {
+        display: none; 
+    }
+
+    /* El contenedor se ajusta al formulario */
+    #container {
+        flex-direction: column;
+        align-items: center;
+        padding: 30px;
+        border: 1px solid #00ff41;
+    }
+
+    .coin-container {
+        max-width: 100%;
+        width: 100%;
+    }
+}
