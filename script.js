@@ -11,45 +11,44 @@ form.addEventListener('submit', async event =>{
     const amountValue = amount.value;
 
     try {
-
-        coinInfo.innerHTML = `<div id="coin-info"></div>`;
-
-
+        coinInfo.innerHTML = `<div class="lds-hourglass"></div>
+    `;
+//
         const reponse = await(await fetch(`https://min-api.cryptocompare.com/data/pricemultifull?fsyms=${cryptoSelected}&tsyms=${coinSelected}`)).json();
-        console.log(reponse.DISPLAY[cryptoSelected][coinSelected]);
+        
 
         const price = reponse.DISPLAY[cryptoSelected][coinSelected].PRICE;
         const priceHigh = reponse.DISPLAY[cryptoSelected][coinSelected].HIGH24HOUR;
         const priceLow = reponse.DISPLAY[cryptoSelected][coinSelected].LOW24HOUR;
         const variation = reponse.DISPLAY[cryptoSelected][coinSelected].CHANGEPCT24HOUR;
+        
+        const priceCrypto = reponse.RAW[cryptoSelected][coinSelected].PRICE;
+        const result = Number(amountValue / priceCrypto);
 
-        if (amountValue !== '') {
-            const result = Number(amountValue / reponse.RAW[cryptoSelected][coinSelected].PRICE);
+        const buyInfo = amountValue ? `<p class="info">Cuantos puedo comprar <span class="price">${result.toFixed(4)} ${cryptoSelected}</span></p>` : '';
 
-            coinInfo.innerHTML = `
-                 <p class="info">El precio es: <span class="price">${price}</span></p>
-                 <p class="info">El precio mas alto es: <span class="price">${priceHigh}</span></p>
-                 <p class="info">El precio mas bajo es: <span class="price">${priceLow}</span></p>
-                 <p class="info">Variacion 24H: <span class="price">${variation}%</span></p>
-                 <p class="info">Cuantos puedo comprar <span class="price">${result.toFixed(4)} ${cryptoSelected}</span></p>        
-            `;
-            coinInfo.classList.add('border-info')
-            
-        }else{
-            coinInfo.innerHTML = `            
-                 <p class="info">El precio es: <span class="price">${price}</span></p>
-                 <p class="info">El precio mas alto es: <span class="price">${priceHigh}</span></p>
-                 <p class="info">El precio mas bajo es: <span class="price">${priceLow}</span></p>
-                 <p class="info">Variacion 24H: <span class="price">${variation}</span></p>             
-            `;
-            coinInfo.classList.add('border-info')
-        }
+        coinInfo.innerHTML = `
+                <p class="info">El precio es: <span class="price">${price}</span></p>
+                <p class="info">El precio mas alto es: <span class="price">${priceHigh}</span></p>
+                <p class="info">El precio mas bajo es: <span class="price">${priceLow}</span></p>
+                <p class="info">Variacion 24H: <span class="price">${variation}${amountValue ? '%' : ''}</span></p>
+                ${buyInfo}
+                `;
 
 
     } catch (error) {
         console.log(error)
     }
 
+        const buyInfo = amountValue ? `<p class="info">Cuantos puedo comprar <span class="price">${result.toFixed(4)} ${cryptoSelected}</span></p>` : '';
 
+        coinInfo.innerHTML = `
+                <p class="info">El precio es: <span class="price">${price}</span></p>
+                <p class="info">El precio mas alto es: <span class="price">${priceHigh}</span></p>
+                <p class="info">El precio mas bajo es: <span class="price">${priceLow}</span></p>
+                <p class="info">Variacion 24H: <span class="price">${variation}${amountValue ? '%' : ''}</span></p>
+                ${buyInfo}
+                `;
+coinInfo.classList.add('border-info');
     
 });
