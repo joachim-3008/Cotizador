@@ -19,10 +19,32 @@ form.addEventListener('submit', async event =>{
         console.log(reponse.DISPLAY[cryptoSelected][coinSelected]);
 
         const price = reponse.DISPLAY[cryptoSelected][coinSelected].PRICE;
-        const princeHigh = reponse.DISPLAY[cryptoSelected][coinSelected].HIGH24HOUR;
+        const priceHigh = reponse.DISPLAY[cryptoSelected][coinSelected].HIGH24HOUR;
         const priceLow = reponse.DISPLAY[cryptoSelected][coinSelected].LOW24HOUR;
         const variation = reponse.DISPLAY[cryptoSelected][coinSelected].CHANGEPCT24HOUR;
-        const priceNumber = reponse.RAW[cryptoSelected][coinSelected].PRICE;
+
+        if (amountValue !== '') {
+            const result = Number(amountValue / reponse.RAW[cryptoSelected][coinSelected].PRICE);
+
+            coinInfo.innerHTML = `
+                 <p class="info">El precio es: <span class="price">${price}</span></p>
+                 <p class="info">El precio mas alto es: <span class="price">${priceHigh}</span></p>
+                 <p class="info">El precio mas bajo es: <span class="price">${priceLow}</span></p>
+                 <p class="info">Variacion 24H: <span class="price">${variation}%</span></p>
+                 <p class="info">Cuantos puedo comprar <span class="price">${result.toFixed(4)} ${cryptoSelected}</span></p>        
+            `;
+            coinInfo.classList.add('border-info')
+            
+        }else{
+            coinInfo.innerHTML = `            
+                 <p class="info">El precio es: <span class="price">${price}</span></p>
+                 <p class="info">El precio mas alto es: <span class="price">${priceHigh}</span></p>
+                 <p class="info">El precio mas bajo es: <span class="price">${priceLow}</span></p>
+                 <p class="info">Variacion 24H: <span class="price">${variation}</span></p>             
+            `;
+            coinInfo.classList.add('border-info')
+        }
+
 
     } catch (error) {
         console.log(error)

@@ -1,90 +1,159 @@
-/* 1. Reset General */
+/* =========================================
+   1. VARIABLES Y RESET
+   ========================================= */
+:root {
+    --hacker-green: #00ff41;
+    --hacker-dark: #000000;
+    --hacker-glow: rgba(0, 255, 65, 0.4);
+    --text-white: #ffffff;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Courier New', Courier, monospace; /* Estética Terminal/Hacker */
+    font-family: 'Courier New', Courier, monospace;
 }
 
+/* =========================================
+   2. ESTRUCTURA GLOBAL (Layout)
+   ========================================= */
 body {
-    background-color: #000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background-color: var(--hacker-dark);
+    color: var(--hacker-green);
     min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
     padding: 20px;
 }
 
-/* 2. Contenedor Principal (Flexbox de 2 columnas) */
+/* --- Estilos del Encabezado/Título --- */
+.main-header {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.hacker-title {
+    font-size: 2.5rem;
+    color: var(--hacker-green);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--hacker-glow);
+}
+
+.system-status {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    font-size: 0.7rem;
+    color: #444; 
+    margin-bottom: 5px;
+}
+
+.status-node {
+    border-left: 2px solid var(--hacker-green);
+    padding-left: 8px;
+}
+
+.main-header::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--hacker-green), transparent);
+    margin-top: 15px;
+    opacity: 0.5;
+}
+
+/* --- Contenedor Principal --- */
 #container {
+    flex: 1; 
     display: flex;
     flex-direction: row; 
     justify-content: center;
-    align-items: flex-start;
-    gap: 60px; /* Espacio entre imagen e inputs */
+    align-items: center;
+    gap: 60px;
     max-width: 1200px;
     width: 100%;
-    border: 1px solid #00ff41;
+    border: 1px solid var(--hacker-green);
     padding: 50px;
+    margin: 40px 0;
+    background-color: rgba(0, 255, 65, 0.02);
+    box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.05);
 }
 
-/* 3. Lado Izquierdo: Imagen */
+/* =========================================
+   3. ELEMENTOS VISUALES (Imagen)
+   ========================================= */
 #container img {
-    flex: 1;
-    max-width: 480px;
+    max-width: 450px;
     width: 100%;
     height: auto;
-    filter: none !important; /* Mantiene sus colores originales */
-    display: block;
+    border-radius: 4px;
 }
 
-/* 4. Lado Derecho: Panel de Control */
+/* =========================================
+   4. FORMULARIO Y INPUTS
+   ========================================= */
 .coin-container {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    max-width: 420px; /* Ancho del bloque de inputs */
+    gap: 25px;
+    max-width: 420px;
 }
 
-/* 5. Inputs, Selects y Labels */
 .coin-input-container {
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px;
 }
 
 label {
-    color: #00ff41;
+    padding-top: 10px;
     font-size: 0.85rem;
     font-weight: bold;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
 }
 
 .coin-input {
     background-color: transparent;
-    border: 1px solid #00ff41;
-    color: #00ff41;
+    border: 1px solid var(--hacker-green);
+    color: var(--hacker-green);
     padding: 14px;
     font-size: 1rem;
     outline: none;
     width: 100%;
+    transition: all 0.3s ease;
 }
 
-/* Estilo para las opciones del Select */
+.coin-input:focus {
+    box-shadow: 0 0 10px var(--hacker-glow);
+    background-color: rgba(0, 255, 65, 0.05);
+}
+
 select option {
-    background-color: #000;
-    color: #00ff41;
+    background-color: var(--hacker-dark);
+    color: var(--hacker-green);
 }
 
-/* 6. Botón Cotizar */
+/* =========================================
+   5. BOTÓN Y RESULTADOS
+   ========================================= */
 #formulario-btn {
-    background-color: #00ff41;
-    color: #000;
+    margin-top: 10px;
+    background-color: var(--hacker-green);
+    color: var(--hacker-dark);
     border: none;
-    padding: 18px;
+    padding: 14px;
     width: 100%;
     font-weight: 900;
     cursor: pointer;
@@ -95,49 +164,124 @@ select option {
 
 #formulario-btn:hover {
     background-color: #0dcc30;
-    box-shadow: 0 0 20px #00ff41;
+    box-shadow: 0 0 25px var(--hacker-green);
     transform: translateY(-2px);
+    animation: title-glow 1.5s infinite; /* Reutiliza el brillo del título */
 }
 
-/* 7. Cuadro de Resultados (Más Grande) */
 #coin-info {
-    border: 1px dashed #00ff41;
-    padding: 35px; /* Aumentado para que sea imponente */
-    margin-top: 25px;
-    background-color: rgba(0, 255, 65, 0.03);
+    margin-top: 10px;
     width: 100%;
 }
 
+.border-info {
+    border: 1px dashed var(--hacker-green);
+    padding: 20px;
+}
+
 .info {
-    color: #00ff41;
     display: flex;
     justify-content: space-between;
-    font-size: 1.15rem; /* Texto más grande */
-    margin-bottom: 15px;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
 }
 
 .price {
-    color: #fff; /* Resalte en blanco para los valores */
+    color: var(--text-white);
     font-weight: bold;
 }
 
-/* 8. RESPONSIVE (Móviles) */
-@media (max-width: 950px) {
-    /* ELIMINAR IMAGEN EN MÓVIL */
-    #container img {
-        display: none; 
-    }
+/* =========================================
+   6. FOOTER (Estilo Hacker)
+   ========================================= */
+#hacker-image {
+    max-width: 400px; /* Tamaño máximo ajustado para PC */
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 10px var(--hacker-green)); /* Brillo neón extra */
+    opacity: 0.9;
+    /* Asegura que no se estire demasiado si el panel derecho es corto */
+    align-self: center; 
+}
 
-    /* El contenedor se ajusta al formulario */
+
+.hacker-footer {
+    width: 100%;
+    max-width: 1200px;
+    border-top: 1px solid var(--hacker-green);
+    padding: 30px 10px;
+    text-align: center;
+    margin-top: auto;
+}
+
+.terminal-prefix {
+    color: #666;
+    margin-right: 5px;
+}
+
+.dev-name {
+    color: var(--text-white);
+    font-weight: bold;
+}
+
+.dev-name::after {
+    content: "|";
+    color: var(--hacker-green);
+    margin-left: 5px;
+    animation: blink 1s step-end infinite;
+}
+
+.github-link {
+    color: var(--hacker-green);
+    text-decoration: none;
+    margin-left: 15px;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.github-link:hover {
+    border: 1px dashed var(--hacker-green);
+    background: rgba(0, 255, 65, 0.05);
+}
+
+/* =========================================
+   7. ANIMACIONES Y RESPONSIVE
+   ========================================= */
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+@keyframes title-glow {
+    0%, 100% { text-shadow: 0 0 10px var(--hacker-glow); }
+    50% { text-shadow: 0 0 20px var(--hacker-green), 0 0 30px var(--hacker-green); }
+}
+
+.hacker-title:hover {
+    animation: title-glow 1.5s infinite;
+}
+
+@media (max-width: 950px) {
     #container {
         flex-direction: column;
-        align-items: center;
         padding: 30px;
-        border: 1px solid #00ff41;
+        gap: 30px;
+    }
+
+    #container img {
+        max-width: 300px;
     }
 
     .coin-container {
         max-width: 100%;
-        width: 100%;
+    }
+
+    .hacker-title {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    #hacker-image {
+        display: none; 
     }
 }

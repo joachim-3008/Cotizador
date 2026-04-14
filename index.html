@@ -7,10 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header class="main-header">
+        <h1 class="hacker-title" data-text="COTIZADOR DE MONEDA">COTIZADOR DE MONEDA</h1>
+        <div class="system-status">
+            <span class="status-node">SYSTEM: ONLINE</span>
+            <span class="status-node">ENCRYPTION: AES-256</span>
+        </div>
+    </header>
+
     <div id="container">
         
         <!-- <img src="undraw_bitcoin-p2-p_pykv.png" alt="Bitcoin Illustration"> -->
-        
+        <img src="btc.png" alt="Servidor de Criptomonedas Hacker Neón" id="hacker-image">
         <div class="right-panel">
             
             <div class="coin-container">
@@ -48,16 +56,20 @@
                 </form>
                 
                 <div id="coin-info">
-                    <p class="info">El precio es: <span class="price">1400$</span></p>
-                    <p class="info">El precio mas alto es: <span class="price">2000$</span></p>
-                    <p class="info">El precio mas bajo es: <span class="price">1000$</span></p>
-                    <p class="info">Variacion 24H: <span class="price">4.5%</span></p>
-                    <p class="info">cuantos puedo comprar <span class="price">1.5 ETH</span></p>
                 </div>
             </div>
             
         </div> 
     </div> 
+    <footer class="hacker-footer">
+    <div class="footer-content">
+        <span class="terminal-prefix">user@terminal:~$</span> 
+        <span class="dev-name">Joachim Perez</span>
+        <a href="https://github.com/joachim-3008" target="_blank" class="github-link">
+            ./open --github "joachim-3008"
+        </a>
+    </div>
+</footer>
     <script src="script.js"></script>
 </body>
 </html>
