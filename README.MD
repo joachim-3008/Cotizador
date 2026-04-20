@@ -1,7 +1,5 @@
 # 🪙 Crypto Converter | Hacker Terminal Edition
 
-![System Status](https://img.shields.io/badge/SYSTEM-ONLINE-00ff00?style=for-the-badge&logo=target)
-![Encryption](https://img.shields.io/badge/ENCRYPTION-AES--256-blue?style=for-the-badge)
 
 Una aplicación web avanzada de cotización de criptomonedas con una interfaz inspirada en terminales de seguridad informática y estética Cyberpunk.
 
